@@ -43,41 +43,39 @@ The guiding idea (verbatim intent from the project owner):
 ## 2. Decisions already made — do not reopen these
 
 1. **Scope**: We are building documentation for **Base UI as-is** — a generic headless
-   component library. We are **not** building a design system on top of it (that takes a
-   year; the project has ~six weeks). The end goal is the gold-standard Storybook *for
-   Base UI itself*.
-2. **This session is research only.** Do not scaffold Storybook, do not modify
+   component library. We are **not** building a design system on top of it. The end goal
+   is the gold-standard Storybook *for Base UI itself*.
+3. **This session is research only.** Do not scaffold Storybook, do not modify
    `packages/`, `docs/src/app/(docs)/`, or any library/docs source. All your output goes
    under `research/` (see §10).
-3. **GOV.UK Design System is the primary quality reference** for documentation anatomy —
+4. **GOV.UK Design System is the primary quality reference** for documentation anatomy —
    "basically the gold standard for design-system documentation."
-4. **Additional references**: Adobe React Spectrum (+ spectrum.adobe.com), Microsoft
-   Fluent UI / Fluent 2, and eBay's design system (Evo / Playbook / MIND Patterns / Skin).
-   **Audi's design system is explicitly excluded** (its strength is process/workflow,
-   which is not relevant here). Shopify Polaris and Atlassian Design System may be used
-   as *secondary* backups only if a specific question isn't answered by the four above.
-5. **The reference systems are mined for documentation anatomy only** — the section
-   types, concerns, and structures a great doc page covers — "and then that stops there."
+5. **Additional references**: Adobe React Spectrum (+ spectrum.adobe.com), Microsoft
+   Fluent UI / Fluent 2, Shopify Polaris, Google Material, eBay's design system
+   (Evo / Playbook / MIND Patterns / Skin).
+6. **The reference systems are mined for documentation anatomy only** — the section
+   types, concerns, and structures a great doc page covers, and the evidence and design
+   process that goes behind creating and explaining a DS component to its audience.
    Never copy their *content* or guidance text into Base UI documentation. Their guidance
    is specific to their design languages; ours must be derived from Base UI evidence.
-6. **Over-generate the documentation template**: "better to generate more than less,
+8. **Over-generate the documentation template**: "better to generate more than less,
    because then we can remove." When unsure whether a section belongs in the Definition
    of Done, include it and mark it optional.
-7. **Primary evidence for all Base UI guidance is Base UI itself**: its documentation
-   website, issue list, how maintainers talk about the project and its goals, PR bodies,
+9. **Primary evidence for all Base UI guidance is Base UI itself**: its documentation
+   website, issue and PR list (bodies, comments from maintainers, PR review contents),
    GitHub Discussions (support Q&A reveals documentation gaps), commit messages, and git
-   history.
-8. **Keep what Base UI's docs already do well**: high-level, feature-driven examples
+   history (reveal decisions).
+10. **Keep what Base UI's docs already do well**: high-level, feature-driven examples
    (Adobe-style — ideal for a broad audience that doesn't know the product) and rich API
-   reference tables driven by good JSDoc. The Storybook adds what's missing; it doesn't
-   discard these strengths. Additionally we want **stories for each individual use case**
-   so tests can be built on them.
-9. **Real-world examples** (Deliverable D) follow the exact workflow in §9 — candidate
+   reference tables driven by good JSDoc. The Storybook covers the same but adds what's
+   missing; it doesn't discard these strengths. Additionally we want **stories for each
+   individual use case** so tests can be built on them.
+12. **Real-world examples** (Deliverable D) follow the exact workflow in §9 — candidate
    collection up to 100 per component, ranking for illustrative value *and* collective
    diversity, screenshots as a strictly best-effort, max-3-attempts affair, and a written
    rationale for every ranking.
-10. **Prefer examples from live, linkable websites** where possible — credibility bonus.
-11. **Decision logs are first-class**: documentation should be able to say *why* a prop
+13. **Prefer examples from live, linkable websites** where possible — credibility bonus.
+14. **Decision logs are first-class**: documentation should be able to say *why* a prop
     exists and *when* to use it ("use the X prop when …, because …"), and highlight major
     revisions of a component. Your per-component research must gather the evidence that
     makes this possible.
@@ -88,17 +86,16 @@ The guiding idea (verbatim intent from the project owner):
 
 ### 3.1 The repository you are in
 
-- Working directory: a clone of **`Sidnioulz/base-ui`** (fork). Upstream project:
+- Working directory: a clone of **`storybook-tmp/base-ui`** (fork). Upstream project:
   **`mui/base-ui`** (MUI organization) — <https://github.com/mui/base-ui>. Issues, PRs,
   and Discussions live on the **upstream** repo, not the fork:
   - Issues: <https://github.com/mui/base-ui/issues>
   - PRs: <https://github.com/mui/base-ui/pulls>
   - Discussions: <https://github.com/mui/base-ui/discussions>
 - Docs site: <https://base-ui.com> (source in this repo under `docs/`).
-- Work on branch **`claude/component-guidelines-extraction-b1329p`** (already exists;
-  currently zero delta vs `master`). Default branch: `master`. Push with
-  `git push -u origin claude/component-guidelines-extraction-b1329p`. **Never push to any
-  other branch or repository. Never open PRs. Never write to `mui/base-ui`.**
+- Work on branch **`research`** (to create from `master`). Default branch: `master`. Push with
+  `git push -u origin research`. **Never push to any other branch or repository. Never open PRs.
+  Never write to `mui/base-ui`.**
 - ⚠️ **The clone is shallow** (50 commits, back to 2026-06-19 only). Before any git
   history mining, unshallow it:
   ```bash
@@ -111,9 +108,6 @@ The guiding idea (verbatim intent from the project owner):
   Toolchain: pnpm **11.5.2 exactly** (enforced), node ≥ 22.18.0. Docs dev server:
   `pnpm docs:dev`, port **3005**. Repo commands you may find useful: `pnpm docs:build`,
   `pnpm test:jsdom {name} --no-watch`, `pnpm test:chromium {name} --no-watch`.
-- Commit-message convention (mandatory): `[scope] Imperative summary`, e.g.
-  `[research] Add select component brief`. Use scope `[research]` for everything you
-  produce in this session.
 
 ### 3.2 Base UI's public surface (the definitive component list)
 
@@ -214,7 +208,7 @@ Storybook-authoring effort will consume. Do not install or configure Storybook.
 3. **Read-only outside this repo.** GitHub reads via whatever tools your environment
    provides (`gh`, GitHub MCP tools, or the public REST/search APIs). Never comment,
    react, open issues/PRs, or otherwise write anywhere except commits pushed to
-   `claude/component-guidelines-extraction-b1329p` on `Sidnioulz/base-ui`.
+   `claude/component-guidelines-extraction-b1329p` on `storybook-tmp/base-ui`.
 4. **Licensing hygiene** (Deliverable D). Record the license of every repository you
    cite as an example. Mark non-permissive or unlicensed repos `reuse: link-only` — they
    may be linked and described, but their code must not be copied into future stories.
@@ -268,9 +262,12 @@ the brief's "real-world patterns observed" section has data.
 | Adobe React Spectrum + Spectrum | <https://react-spectrum.adobe.com>, <https://spectrum.adobe.com/page/<component>/>; source `github.com/adobe/react-spectrum` | Two-layer design/implementation docs; "Features" bullet section; anatomy diagrams; Options/Behaviors/Usage/Content-standards/Keyboard-interactions section set |
 | Microsoft Fluent 2 + Fluent UI React v9 | <https://fluent2.microsoft.design> (per-component `/components/web/react/core/<component>/usage` pages), <https://storybooks.fluentui.dev/react/> | Design/code split; Do/Don't best-practice lists embedded in Storybook Docs tabs; unusually concrete per-component a11y specifics |
 | eBay (Evo) | Playbook: <https://playbook.ebay.com/design-system>; Skin: <https://opensource.ebay.com/evo-web/skin> (code `github.com/eBay/evo-web`); MIND Patterns: <https://ebay.gitbook.io/mindpatterns> | Design / Development / Accessibility / Content as four co-equal tabs per component; MIND's framework-agnostic a11y contracts (keyboard, ARIA roles/states, screen-reader expectations) |
+| Google Material Design 3 | <https://m3.material.io> — per-component tabs at `/components/<component>/{overview,guidelines,specs}` (an Accessibility tab appears on many, though not uniformly); top-level Foundations / Styles / Components. No open markdown source for the *guidance*: the site is a JS-rendered SPA, so there is no `index.md` to fall back to. GitHub carries implementation only — `github.com/material-components/material-web` (web, maintenance mode), `github.com/flutter/flutter`, `github.com/material-components/material-components-android`. Guidance text is CC BY 4.0 / Apache 2.0 | Overview / Guidelines / Specs tab skeleton per component; token-level Specs tab enumerating every element, attribute, and design-token value; one guidance layer feeding Compose / Flutter / Web implementations; inline interactive component demos; do/don't as annotated image pairs |
+| Shopify Polaris | <https://polaris.shopify.com> — components at `/components/<category>/<component>`; top-level Foundations / Design / Content / Patterns / Components / Tokens / Icons. Site source lives in the monorepo `github.com/Shopify/polaris` under `polaris.shopify.com/content/**/*.md(x)`, path-mirrored to the URL (`content/design/colors.md` → `/design/colors`) — clean fallback. Note: `@shopify/polaris` React is being superseded by Polaris web components; `Shopify/polaris-react` is deprecated | Content promoted to a co-equal top-level section (Voice and tone, Grammar and mechanics, Naming, Product content); per-component Best practices / Content guidelines / Examples / Related components / Accessibility skeleton; do/don't framed as merchant-facing decisions rather than visual rules |
 
-Study **at least three component pages per system**, choosing components that also exist
-in Base UI (e.g. text input/field, select/dropdown/menu, dialog/modal, tooltip,
+
+Study **at least three, ideally six, component pages per system**, favouring components that
+also exist in Base UI (e.g. text input/field, select/dropdown/menu, dialog/modal, tooltip,
 checkbox), so the comparison maps 1:1 onto Phase C work.
 
 ### 6.2 What is already known about GOV.UK (verified — build on it, re-verify only if pages moved)
@@ -354,8 +351,7 @@ how it is meant to be used, where users go wrong.
    label-based searches (e.g. `label:"breaking change"` if such labels exist — discover
    the label set first).
 5. **Maintainer commentary**: MUI blog posts about Base UI (search blog.mui.com and the
-   web), release notes, the About page. Public talks/podcasts if trivially findable —
-   don't burn budget hunting.
+   web), release notes, the About page. Only if budget permits.
 
 ### 7.2 Deliverable B artifacts (under `research/b-library-principles/`)
 
@@ -404,10 +400,10 @@ of Done template without guessing — above all, the component's **intention**.
    PR/commit; major rework commits; bugfix clusters (recurring pain = documentation
    candidate: e.g. menu's Chrome mouseleave submenu fix `#5153` is evidence of hover-menu
    subtleties worth documenting).
-6. **Upstream PRs** (via PR numbers harvested from commit subjects — 49/50 commits carry
-   `(#NNNN)`): read the PR body of the introducing PR and the top 5–15 most significant
-   PRs per component. PR bodies state intention directly.
-7. **Upstream issues + discussions**: search by component name and part names. Collect:
+6. **Upstream PRs** (via PR numbers harvested from commit subjects — most commits carry
+   `(#NNNN)`): read the PR body, reviews and comments of the introducing PR and the top
+   5–15 most significant PRs per component. PR content state intention directly.
+8. **Upstream issues + discussions**: search by component name and part names. Collect:
    feature requests rejected (and why — that's "when not to use" evidence), support
    questions (misuse patterns), a11y reports, API-change debates.
 
@@ -675,7 +671,7 @@ papered over.
 
 ## Appendix — quick-reference facts
 
-- Upstream: `mui/base-ui`; fork/origin: `Sidnioulz/base-ui`; branch:
+- Upstream: `mui/base-ui`; fork/origin: `storybook-tmp/base-ui`; branch:
   `claude/component-guidelines-extraction-b1329p`; default branch: `master`.
 - Clone is shallow → unshallow before history mining (§3.1).
 - Packages: `@base-ui/react` (37 components + utils), `@base-ui/utils` (38 shared
