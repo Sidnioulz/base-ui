@@ -1,20 +1,20 @@
-# Research Brief: Gold-Standard Component Documentation Foundations for Base UI
+# Research & Build Brief: A Gold-Standard Storybook for Base UI
 
-> **You are an autonomous research agent.** This document is your complete brief for an
-> hours-long, unattended research session. Read it fully before doing anything. Every
-> decision that could be made in advance has been made and is recorded here — do not
-> relitigate them. Where judgment is still required, the rubrics below tell you how to
-> exercise it. Your outputs are research artifacts committed to this repository; a later
-> session (human + agent) will use them to author the actual Storybook.
+> **You are an autonomous research-and-build agent.** This document is your complete
+> brief for an hours-long, unattended session. Read it fully before doing anything.
+> Every decision that could be made in advance has been made and is recorded here — do
+> not relitigate them. Where judgment is still required, the rubrics below tell you how
+> to exercise it. Your outputs are research artifacts **and a working Storybook**, both
+> committed to this repository.
 
 ---
 
 ## 1. Mission
 
-Produce the complete research foundation needed to build **the best-documented,
-gold-standard Storybook for Base UI** — a headless, unstyled React component library.
+Produce the complete research foundation for — and then build — **the best-documented,
+gold-standard Storybook for Base UI**, a headless, unstyled React component library.
 
-Concretely, you will produce four deliverables (detailed in §6–§9, file layout in §10):
+Concretely, you will produce five deliverables (detailed in §6–§10, file layout in §11):
 
 - **Deliverable A** — A *documentation Definition of Done*: a template and checklist for
   what a world-class component documentation page must contain, distilled from the
@@ -29,6 +29,11 @@ Concretely, you will produce four deliverables (detailed in §6–§9, file layo
   real-world examples found on GitHub (up to 100 candidates per component, top picks
   screenshotted where cheaply possible), each with a link to source and an explanation of
   **why** it was ranked as it was.
+- **Deliverable E** — A *working Storybook project* in this repository: scaffolded
+  through Storybook's own agent workflow (`storybook ai setup`), then populated with CSF
+  story files and MDX docs pages for **every** identified component — one story per use
+  case (from C's story plans), docs pages implementing the Definition of Done (from A),
+  and real-world examples woven in (from D).
 
 The guiding idea (verbatim intent from the project owner):
 
@@ -45,40 +50,52 @@ The guiding idea (verbatim intent from the project owner):
 1. **Scope**: We are building documentation for **Base UI as-is** — a generic headless
    component library. We are **not** building a design system on top of it. The end goal
    is the gold-standard Storybook *for Base UI itself*.
-3. **This session is research only.** Do not scaffold Storybook, do not modify
-   `packages/`, `docs/src/app/(docs)/`, or any library/docs source. All your output goes
-   under `research/` (see §10).
-4. **GOV.UK Design System is the primary quality reference** for documentation anatomy —
+2. **This session is research *and* implementation.** Phases A–D produce the research
+   foundation; Phase E (§10) then scaffolds a Storybook project in this repository and
+   authors CSF story files + MDX docs pages for **all** identified components. The
+   Storybook and its stories are strictly additive: never edit existing library/docs
+   source files (`packages/`, `docs/src/app/(docs)/`) — new files and the minimal config
+   wiring listed in §10.4 only. Research output goes under `research/` (see §11).
+3. **GOV.UK Design System is the primary quality reference** for documentation anatomy —
    "basically the gold standard for design-system documentation."
-5. **Additional references**: Adobe React Spectrum (+ spectrum.adobe.com), Microsoft
+4. **Additional references**: Adobe React Spectrum (+ spectrum.adobe.com), Microsoft
    Fluent UI / Fluent 2, Shopify Polaris, Google Material, eBay's design system
    (Evo / Playbook / MIND Patterns / Skin).
-6. **The reference systems are mined for documentation anatomy only** — the section
+5. **The reference systems are mined for documentation anatomy only** — the section
    types, concerns, and structures a great doc page covers, and the evidence and design
    process that goes behind creating and explaining a DS component to its audience.
    Never copy their *content* or guidance text into Base UI documentation. Their guidance
    is specific to their design languages; ours must be derived from Base UI evidence.
-8. **Over-generate the documentation template**: "better to generate more than less,
+6. **Over-generate the documentation template**: "better to generate more than less,
    because then we can remove." When unsure whether a section belongs in the Definition
    of Done, include it and mark it optional.
-9. **Primary evidence for all Base UI guidance is Base UI itself**: its documentation
+7. **Primary evidence for all Base UI guidance is Base UI itself**: its documentation
    website, issue and PR list (bodies, comments from maintainers, PR review contents),
    GitHub Discussions (support Q&A reveals documentation gaps), commit messages, and git
    history (reveal decisions).
-10. **Keep what Base UI's docs already do well**: high-level, feature-driven examples
+8. **Keep what Base UI's docs already do well**: high-level, feature-driven examples
    (Adobe-style — ideal for a broad audience that doesn't know the product) and rich API
    reference tables driven by good JSDoc. The Storybook covers the same but adds what's
    missing; it doesn't discard these strengths. Additionally we want **stories for each
    individual use case** so tests can be built on them.
-12. **Real-world examples** (Deliverable D) follow the exact workflow in §9 — candidate
+9. **Real-world examples** (Deliverable D) follow the exact workflow in §9 — candidate
    collection up to 100 per component, ranking for illustrative value *and* collective
    diversity, screenshots as a strictly best-effort, max-3-attempts affair, and a written
    rationale for every ranking.
-13. **Prefer examples from live, linkable websites** where possible — credibility bonus.
-14. **Decision logs are first-class**: documentation should be able to say *why* a prop
+10. **Prefer examples from live, linkable websites** where possible — credibility bonus.
+11. **Decision logs are first-class**: documentation should be able to say *why* a prop
     exists and *when* to use it ("use the X prop when …, because …"), and highlight major
     revisions of a component. Your per-component research must gather the evidence that
     makes this possible.
+12. **Storybook setup follows Storybook's own agent workflow.** Phase E retrieves the
+    setup prompt via `storybook ai setup --output` **generated fresh in this repository**
+    (its content depends on Storybook's runtime analysis of the project — never reuse a
+    copy generated elsewhere) and executes it, with exactly two scope overrides: cover
+    all identified components instead of the ~10 it asks for, and skip or abbreviate its
+    discovery/research step wherever Phases B–C already supply that understanding
+    (dependencies, providers, portals, what to mock). Mechanics (decorators, shared
+    preview, mocking, verification loop): the generated prompt wins. Scope and content:
+    this brief wins.
 
 ---
 
@@ -125,7 +142,7 @@ toast, toggle, toggle-group, toolbar, tooltip
 - `otp-field` is the only component tagged **[New]** in the nav.
 - `drawer` is shipped and documented (15 parts).
 - **4 documented utilities** (docs "Utils" section): CSP Provider, Direction Provider,
-  `mergeProps`, `useRender`. These get lightweight briefs (Tier 3, §11).
+  `mergeProps`, `useRender`. These get lightweight briefs (Tier 3, §12).
 - `unstable-use-media-query` exists as a subpath export with **no docs page** — mention
   it in Deliverable B (what "unstable" means in this library) but write no brief.
 - Not components (do not brief): `packages/react/src/{utils, internals,
@@ -187,8 +204,12 @@ the evidence for:
 
 There is **no Storybook anywhere in this monorepo** (verified: no `.storybook` dirs, no
 storybook deps or scripts). The closest analogs are `playground/vite-app` and the docs
-experiments. This confirms your role: you are producing the research that a later
-Storybook-authoring effort will consume. Do not install or configure Storybook.
+experiments. Phase E therefore creates the Storybook **greenfield** — there is nothing
+to migrate and nothing to conflict with. Two workspace policies matter when installing
+it (from `pnpm-workspace.yaml`): `minimumReleaseAge` (~3 days) can refuse a
+freshly-published Storybook version — pin the newest release older than the window if
+install fails on that policy — and new dependencies with postinstall build scripts may
+need `allowBuilds` entries.
 
 ---
 
@@ -207,22 +228,24 @@ Storybook-authoring effort will consume. Do not install or configure Storybook.
    into Base UI-facing artifacts.
 3. **Read-only outside this repo.** GitHub reads via whatever tools your environment
    provides (`gh`, GitHub MCP tools, or the public REST/search APIs). Never comment,
-   react, open issues/PRs, or otherwise write anywhere except commits pushed to
-   `claude/component-guidelines-extraction-b1329p` on `storybook-tmp/base-ui`.
+   react, open issues/PRs, or otherwise write anywhere except commits pushed to the
+   `research` branch on `storybook-tmp/base-ui`.
 4. **Licensing hygiene** (Deliverable D). Record the license of every repository you
    cite as an example. Mark non-permissive or unlicensed repos `reuse: link-only` — they
    may be linked and described, but their code must not be copied into future stories.
    Screenshots of publicly accessible pages are acceptable with attribution recorded.
 5. **Commit and push relentlessly.** Commit after every completed artifact (at minimum:
    after Phase A, after Phase B, after each component brief, after each component's
-   usage dataset) with `[research]`-scoped messages. Push at least hourly. The session
-   may be interrupted at any time; pushed work is the only work that exists.
+   usage dataset, after the Storybook scaffold, and after each component's stories/MDX)
+   with `[research]`-scoped messages (`[storybook]` scope for Phase E commits). Push at
+   least hourly. The session may be interrupted at any time; pushed work is the only
+   work that exists.
 6. **Maintain `research/PROGRESS.md`** as a living ledger: a table of every component ×
    phase with status (`todo / in-progress / done / blocked+reason`), plus a log of
    decisions you made and obstacles hit. Update it before every push. A future session
    must be able to resume from it with zero conversation context.
-7. **Budget your attention.** Tiering in §11 tells you where depth pays. When you notice
-   the session budget running down, close out per §12 rather than leaving work
+7. **Budget your attention.** Tiering in §12 tells you where depth pays. When you notice
+   the session budget running down, close out per §13 rather than leaving work
    uncommitted or the ledger stale.
 8. **Rate limits.** GitHub code search is rate-limited: batch queries, cache results to
    disk under `research/d-real-world-usage/_cache/` (JSON responses), back off on 403s.
@@ -236,17 +259,26 @@ Storybook-authoring effort will consume. Do not install or configure Storybook.
 ## 5. Phase order and how phases feed each other
 
 ```
-Phase A (reference anatomy)  ──►  Definition of Done template ─┐
-Phase B (library principles) ──►  principles.md ───────────────┼──►  Phase C briefs
-                                                               │     (per component)
-Phase D (usage mining) ── can run interleaved with C ──────────┘
-     └─► ranked real-world examples cited inside C briefs where relevant
+Phase A (reference anatomy)  ──►  Definition of Done + MDX template ─┐
+Phase B (library principles) ──►  principles.md ─────────────────────┼─►  Phase C briefs
+                                                                     │    + story plans ──┐
+Phase D (usage mining) ── can run interleaved with C ────────────────┘                    │
+     └─► ranked real-world examples cited in C briefs and recreated as stories ──────────►┤
+                                                                                          ▼
+                                                       Phase E: Storybook (CSF stories + MDX
+                                                       docs pages for ALL components)
 ```
 
 Do A first (it defines the fields C must fill). Then B (it provides the library-wide
 context every C brief inherits). Then interleave C and D per component, Tier 1 first
-(§11): for each component, mine usage (D) either before or alongside the brief (C) so
+(§12): for each component, mine usage (D) either before or alongside the brief (C) so
 the brief's "real-world patterns observed" section has data.
+
+Phase E is pipelined, not deferred to the end: **scaffold the Storybook project early**
+(§10.1 — right after repo setup is viable; infrastructure problems must surface while
+there is still budget to fix them), then author each component's stories and MDX as soon
+as that component's C brief + story plan (and D data, where in scope) are done, in tier
+order. A component flows research → stories while its context is fresh.
 
 ---
 
@@ -286,9 +318,9 @@ its user-need rationale attached.
 
 ### 6.3 Deliverable A artifacts (under `research/a-documentation-standard/`)
 
-1. `reference-notes/{govuk,react-spectrum,fluent,ebay}.md` — per system: the section
-   taxonomy observed (ordered), 3 concrete page dissections, and "features worth
-   stealing / features to skip for a headless library, and why."
+1. `reference-notes/{govuk,react-spectrum,fluent,ebay,material,polaris}.md` — per
+   system: the section taxonomy observed (ordered), 3 concrete page dissections, and
+   "features worth stealing / features to skip for a headless library, and why."
 2. `documentation-definition-of-done.md` — **the master artifact.** A superset checklist
    of every section a Base UI component doc page could contain, each entry with:
    purpose, which reference system(s) demonstrate it, required/recommended/optional
@@ -407,7 +439,7 @@ of Done template without guessing — above all, the component's **intention**.
    feature requests rejected (and why — that's "when not to use" evidence), support
    questions (misuse patterns), a11y reports, API-change debates.
 
-Depth per tier (§11): Tier 1 = full protocol; Tier 2 = full protocol but cap at the top
+Depth per tier (§12): Tier 1 = full protocol; Tier 2 = full protocol but cap at the top
 ~8 PRs/issues; Tier 3 = steps 1–2 + a quick issue search; utils = steps 1–2 only.
 
 ### 8.2 Deliverable C artifacts (under `research/c-components/<slug>/`)
@@ -490,13 +522,13 @@ workflow (verbatim intent, made precise):
 
 ### 9.2 Per-component candidate collection and ranking
 
-For each component (Tier caps in §11):
+For each component (Tier caps in §12):
 
 1. From the corpus + targeted per-subpath searches, collect **up to 100 candidate
    usages** (a candidate = one repo+file(s) using the component meaningfully; trivial
    re-exports don't count). Prefer source code over a rendered site alone; record both
    when available.
-2. Write `candidates.json` (schema in §10.3): repo, commit-pinned permalink to the
+2. Write `candidates.json` (schema in §11.3): repo, commit-pinned permalink to the
    file(s), live URL if any, category, license, parts used, context summary (1–2
    sentences: what the surrounding product feature is).
 3. **Rank** by the dual criterion from the brief:
@@ -548,17 +580,120 @@ For the **top ~15** per Tier-1 component (margin over the final ~5 that will be 
 
 ---
 
-## 10. Output layout and schemas
+## 10. Phase E — Storybook implementation
 
-### 10.1 Directory layout (all new files under `research/`)
+**Goal:** a working Storybook project in this repository, with CSF story files and MDX
+docs pages for **all** identified components, built by following Storybook's own
+generated agent workflow and fed by the Phase A–D research.
+
+### 10.1 Scaffold the Storybook project
+
+1. `pnpm i` at the repo root first (nothing runs without it; pnpm 11.5.2 is enforced).
+2. **Decide placement** before initializing, and record the choice + reasoning in
+   `research/e-storybook/decisions.md`. Decision criteria, in priority order:
+   - Storybook must consume the **local workspace source** of `@base-ui/react` (not the
+     published npm package), so stories exercise the code in this repo.
+   - Run `storybook ai setup` from the directory whose `package.json` owns the Storybook
+     config (or pass `--config-dir`) — its runtime analysis inspects that project, so
+     prefer a placement where the analysis can see the code your stories import.
+   - Existing builds, tests, and the docs site must keep working untouched.
+   - If the generated prompt (§10.2) calls for colocated story files, colocation inside
+     `packages/react/src/**` is acceptable **as new files only** — wire the `stories`
+     globs accordingly.
+   Reasonable candidates: a new workspace app (e.g. `apps/storybook/`) or the repo root.
+   Choose, justify, move on — do not agonize.
+3. Initialize Storybook (React + Vite framework fits this repo's toolchain) with the
+   standard installer, e.g. `npx storybook@latest init`. Workspace policy gotchas are in
+   §3.5: `minimumReleaseAge` may refuse a release younger than ~3 days (pin the newest
+   version older than the window), and postinstall build scripts may need `allowBuilds`
+   entries in `pnpm-workspace.yaml`.
+4. Sanity-check that `storybook dev` and `storybook build` run **before** writing any
+   stories. Fix infrastructure now, not mid-authoring.
+
+### 10.2 Retrieve the generated agent prompt — then follow it
+
+1. **After** init (verified CLI behavior: `storybook ai setup` errors out if no
+   Storybook config dir exists — "run from your project root, or specify --config-dir"),
+   generate the setup prompt **fresh, in this repository**:
+   ```bash
+   npx storybook ai setup --output research/e-storybook/setup-prompt.md
+   ```
+   Verified flags: `-o/--output <path>` (write prompt to file), `--config-dir <dir>`,
+   `--package-manager pnpm`.
+2. The prompt's content is derived from Storybook's **runtime analysis of this
+   project** — that is why it is generated here and now, and why no cached, secondhand,
+   or example copy may be substituted. Treat its contents as unknown until generated.
+3. Commit the generated prompt verbatim (traceability) **before** acting on it.
+4. Execute the generated prompt as your work order for Storybook mechanics — it is
+   known to do a good job of constructing the shared preview, decorators, mocking, and a
+   verification loop. Apply the overrides in §10.3. Conflict rule (Decision 12): on
+   mechanics, the generated prompt wins; on scope and content, this brief wins.
+
+### 10.3 Overrides to the generated prompt (scope and inputs only)
+
+- **Coverage: ALL identified components** — the 37 components of §3.2 (radio +
+  radio-group as one unit) plus the 4 utils where rendering a story makes sense —
+  instead of the ~10 components the generated prompt asks for. Apply its per-file
+  story-writing guidance *per component*; its total-count cap does not apply.
+- **Discovery: skip or abbreviate.** The generated prompt includes a discovery/research
+  step to learn the codebase. Phases B–C already establish what it seeks — the
+  dependency graph, provider and portal requirements, and what to mock. Verify against
+  your research artifacts instead of rediscovering; only perform discovery steps that
+  genuinely aren't answered there (e.g. confirming CSS entry points for the preview).
+- **Story content comes from the research**, not improvisation: each component's
+  `story-plan.md` (Phase C) defines its story set — kept functionality demos, one story
+  per use case (test-bearing, Decision 8), and real-world recreation stories with
+  interactions where planned (Phase D). Overlay/popup components must include at least
+  one story exercising the full open/close interaction.
+- **MDX docs pages for every component**, implementing
+  `research/a-documentation-standard/component-doc-template.mdx` (Phase A), filled from
+  `brief.md`: when to use / when not to use + alternatives, anatomy, behavior, a11y
+  contract, prop-level guidance, decision log with citations, and real-world examples
+  (links + screenshots from Phase D). Sections whose research came up empty keep their
+  `[G]` markers — visible honesty beats silent omission.
+- **Styling**: Base UI components are headless — unstyled stories render invisible and
+  prove nothing. Base story styling on the existing docs demos' CSS (CSS Modules with
+  raw `oklch()` values, hero-demo look, per AGENTS.md) so stories are visually
+  meaningful and consistent with base-ui.com.
+
+### 10.4 Repo hygiene for Phase E
+
+- Additive only in existing trees. Permitted edits to existing files, exhaustively:
+  root `package.json` scripts, `pnpm-workspace.yaml` (workspace globs, `allowBuilds`),
+  lockfile, and files inside the new Storybook project itself. Never edit existing
+  component, docs, or test source.
+- Commit scope `[storybook]`; commit after the scaffold, after the generated prompt is
+  captured, and after each component (or small batch) of stories/MDX. Push hourly.
+
+### 10.5 Verification and Deliverable E artifacts
+
+- Follow the generated prompt's own verification loop and done-criteria (batch-first
+  test runs, iterate only on failures, honest failure marking).
+- Additionally, independent of what it prescribes: `storybook build` must complete, the
+  repo's own checks must still pass untouched (`pnpm typescript`, and the existing test
+  suites must be unaffected), and every component must render at least one story
+  without errors.
+- Artifacts:
+  - the Storybook project itself (location per §10.1);
+  - `research/e-storybook/setup-prompt.md` — the generated prompt, verbatim;
+  - `research/e-storybook/coverage.md` — table: component × (CSF file, story count,
+    MDX page, interaction tests, pass/fail status);
+  - `research/e-storybook/decisions.md` — placement choice, versions pinned, every
+    deviation from the generated prompt and why.
+
+---
+
+## 11. Output layout and schemas
+
+### 11.1 Directory layout (research files under `research/`; the Storybook project itself lives where §10.1 decided)
 
 ```
 research/
   PROMPT.md                          ← this brief (already committed)
   PROGRESS.md                        ← living ledger (§4.6)
-  SUMMARY.md                         ← final report (§12)
+  SUMMARY.md                         ← final report (§13)
   a-documentation-standard/
-    reference-notes/{govuk,react-spectrum,fluent,ebay}.md
+    reference-notes/{govuk,react-spectrum,fluent,ebay,material,polaris}.md
     documentation-definition-of-done.md
     component-doc-template.mdx
     taxonomy.md
@@ -578,18 +713,22 @@ research/
     <slug>/ranked.json
     <slug>/examples.md
     <slug>/screenshots/*.png
+  e-storybook/
+    setup-prompt.md                  ← verbatim `storybook ai setup --output` result
+    coverage.md                      ← component × (stories, MDX, tests, status) table
+    decisions.md                     ← placement, pinned versions, prompt deviations
 ```
 
 `<slug>` = the docs slug (accordion, alert-dialog, …). radio + radio-group share
 `radio/`. Utils use their slugs under `c-components/` too (briefs only, no `d-` data).
 
-### 10.2 Markdown conventions
+### 11.2 Markdown conventions
 
 GitHub-flavored markdown; one `#` title per file; citations inline as
 `([mui/base-ui#1234](https://github.com/mui/base-ui/pull/1234))` or `(commit abc1234)`;
 evidence tags `[E]`/`[I]`/`[G]` at the start of the relevant bullet/claim.
 
-### 10.3 `candidates.json` / `ranked.json` entry schema
+### 11.3 `candidates.json` / `ranked.json` entry schema
 
 ```jsonc
 {
@@ -619,49 +758,63 @@ evidence tags `[E]`/`[I]`/`[G]` at the start of the relevant bullet/claim.
 
 ---
 
-## 11. Prioritization tiers and budget
+## 12. Prioritization tiers and budget
 
 **Tier 1 — full depth (C full protocol; D: ≤100 candidates, rank, top ~15 screenshot
-pipeline):** select, combobox, autocomplete, menu, dialog, popover, toast, field (with
-form), navigation-menu, drawer.
+pipeline; E: full story-plan implementation including real-world recreation stories
+with interaction play functions, MDX fully implementing the Definition of Done):**
+select, combobox, autocomplete, menu, dialog, popover, toast, field (with form),
+navigation-menu, drawer.
 
 **Tier 2 — full brief, capped mining (C capped; D: ≤40 candidates, top ~8, screenshots
-only if a live URL makes it nearly free):** alert-dialog, context-menu, menubar,
-number-field, otp-field, slider, tabs, tooltip, preview-card, scroll-area, accordion,
+only if a live URL makes it nearly free; E: full story-plan implementation, recreation
+stories optional, full MDX):** alert-dialog, context-menu, menubar, number-field,
+otp-field, slider, tabs, tooltip, preview-card, scroll-area, accordion,
 radio(+radio-group), checkbox(+checkbox-group).
 
 **Tier 3 — lean brief (C steps 1–2 + quick issue search; D: ≤20 candidates, top ~5,
-no screenshots):** avatar, button, collapsible, fieldset, input, meter, progress,
-separator, switch, toggle, toggle-group, toolbar — plus utils briefs (CSP Provider,
-Direction Provider, mergeProps, useRender; identity/intention/pitfalls only).
+no screenshots; E: hero story + key variant/use-case stories, MDX from the template
+with `[G]` slots where research is thin):** avatar, button, collapsible, fieldset,
+input, meter, progress, separator, switch, toggle, toggle-group, toolbar — plus utils
+briefs (CSP Provider, Direction Provider, mergeProps, useRender;
+identity/intention/pitfalls only; a story only where rendering one makes sense,
+otherwise an MDX docs page alone).
 
 **Coverage floor:** every component must end the session with *at least* a brief
-containing Identity, Intention (even if thin), and a candidates.json (even if short) —
-a complete-but-shallow lattice beats a perfect Tier 1 and nothing else. Suggested budget
-split: A ≈ 15%, B ≈ 15%, C ≈ 40%, D ≈ 25%, close-out ≈ 5%. Work Tier 1 → 2 → 3 within
-C/D. If you must cut, cut screenshot attempts first, then Tier 3 D-mining, then Tier 3
-brief depth — never cut citations, rationales, or the ledger.
+containing Identity, Intention (even if thin), a candidates.json (even if short), **one
+rendering CSF story, and an MDX docs page** — a complete-but-shallow lattice beats a
+perfect Tier 1 and nothing else. Suggested budget split: A ≈ 10%, B ≈ 10%, C ≈ 25%,
+D ≈ 20%, E ≈ 30%, close-out ≈ 5%. Work Tier 1 → 2 → 3 within C/D/E. If you must cut,
+cut screenshot attempts first, then Tier 3 D-mining, then real-world recreation
+stories, then Tier 3 brief depth — never cut citations, rationales, the ledger, or any
+component's minimum story + MDX page.
 
 ---
 
-## 12. Definition of session done + self-verification
+## 13. Definition of session done + self-verification
 
 Before your final commit, verify each item and record the checklist results in
 `research/SUMMARY.md`:
 
-1. Deliverable A complete: 4 reference notes, Definition of Done, template MDX, taxonomy.
+1. Deliverable A complete: 6 reference notes, Definition of Done, template MDX, taxonomy.
 2. Deliverable B complete: principles (every principle cited), sources, glossary.
 3. Every one of the 37 components + 4 utils has a brief at or above its tier's floor;
    `PROGRESS.md` table shows honest per-cell status.
 4. Every Tier-1 component has candidates.json + ranked.json + examples.md; every ranked
    entry has a non-empty `rankRationale`; licenses recorded everywhere.
-5. Spot-check 10 random citations you wrote (do the links/numbers really support the
+5. Deliverable E complete: `setup-prompt.md` committed verbatim before it was acted on;
+   `storybook build` succeeds; every component has at least one rendering CSF story and
+   an MDX docs page; the generated prompt's own done-criteria are met or the shortfall
+   is recorded; `coverage.md` matches reality, including components whose stories still
+   fail; the repo's own checks (`pnpm typescript`, existing test suites) still pass.
+6. Spot-check 10 random citations you wrote (do the links/numbers really support the
    claim?). Record the spot-check outcome honestly in SUMMARY.md; fix what fails.
-6. No file outside `research/` was modified; git log shows `[research]` scoped commits;
-   branch pushed; working tree clean.
-7. `SUMMARY.md` written: what was produced, coverage table, the 10 most interesting
-   findings of the session, known gaps (`[G]` inventory), and recommended next steps for
-   the Storybook-authoring phase.
+7. Outside `research/` and the Storybook project, no existing file was modified beyond
+   the wiring permitted in §10.4; git log shows `[research]`/`[storybook]` scoped
+   commits; branch pushed; working tree clean.
+8. `SUMMARY.md` written: what was produced, coverage table, the 10 most interesting
+   findings of the session, known gaps (`[G]` inventory), and recommended next steps
+   for polishing the Storybook.
 
 **Honesty rules for the final report:** report coverage as it is, not as intended; a
 skipped screenshot, an unreachable source, or an unverifiable claim is recorded, never
@@ -671,18 +824,26 @@ papered over.
 
 ## Appendix — quick-reference facts
 
-- Upstream: `mui/base-ui`; fork/origin: `storybook-tmp/base-ui`; branch:
-  `claude/component-guidelines-extraction-b1329p`; default branch: `master`.
+- Upstream: `mui/base-ui`; fork/origin: `storybook-tmp/base-ui`; working branch:
+  `research` (create from `master`); default branch: `master`.
 - Clone is shallow → unshallow before history mining (§3.1).
 - Packages: `@base-ui/react` (37 components + utils), `@base-ui/utils` (38 shared
   utilities, e.g. useTimeout, useStableCallback, store). Verify historical npm names
   before D-phase searches.
 - Docs source: `docs/src/app/(docs)/react/`; experiments:
   `docs/src/app/(private)/experiments/`; handbook: `docs/src/app/(docs)/react/handbook/`.
-- Commit format: `[research] Imperative summary`. Push hourly minimum.
+- Commit format: `[research] Imperative summary` (`[storybook]` for Phase E work).
+  Push hourly minimum.
 - Docs dev server: `pnpm docs:dev` → port 3005 (needs `pnpm i` first; pnpm 11.5.2).
-- No Storybook exists; do not create one; do not modify library or docs source.
-- GOV.UK = primary reference; React Spectrum, Fluent 2, eBay Evo/MIND = secondary;
-  Audi excluded; Polaris/Atlassian = emergency backups only.
+- No Storybook exists yet — Phase E creates it: `storybook init` first, then
+  `npx storybook ai setup --output research/e-storybook/setup-prompt.md`, generated
+  fresh in this repo (never a cached copy), then follow it for ALL components with its
+  discovery step skipped where Phases B–C already answer it. Never edit existing
+  library/docs source files.
+- Storybook install vs workspace policy: `minimumReleaseAge` (~3 days) may refuse a
+  fresh release — pin the newest version older than the window; postinstall scripts may
+  need `allowBuilds` entries in `pnpm-workspace.yaml`.
+- GOV.UK = primary reference; React Spectrum, Fluent 2, eBay Evo/MIND, Shopify Polaris,
+  Google Material 3 = secondary.
 - Reference systems: anatomy only — their content never enters Base UI docs.
 - Every intention claim: `[E]`/`[I]`/`[G]` + citation. No exceptions.
